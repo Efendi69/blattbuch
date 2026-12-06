@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blattbuch – Tests</title>
+<style>body{font:15px system-ui,sans-serif;margin:20px}li.ok{color:#23784a}li.fail{color:#b03a2e;font-weight:bold}</style>
+</head><body><h1>Blattbuch – Tests</h1><p id="sum">läuft …</p><ul id="out"></ul>
+<script type="module">
+import results from './tests.js';
+const bad = results.filter(r => !r.ok);
+document.getElementById('sum').textContent = `${results.length - bad.length} von ${results.length} Tests bestanden`;
+document.getElementById('out').innerHTML = results.map(r => `<li class="${r.ok ? 'ok' : 'fail'}">${r.ok ? '✓' : '✗'} ${r.name}${r.ok ? '' : ` – erhalten ${JSON.stringify(r.got)}, erwartet ${JSON.stringify(r.want)}`}</li>`).join('');
+</script></body></html>
